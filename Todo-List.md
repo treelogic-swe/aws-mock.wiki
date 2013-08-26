@@ -1,4 +1,4 @@
-- Organize the web service Java stub jar generating with CXF into a gradle dependency for other parts of builds (probably as a dependent gradle sub project). 
+- [Done] <del>Organize the web service Java stub jar generating with CXF into a gradle dependency for other parts of builds (probably as a dependent gradle sub project). </del>
 - Make sure to be compatible with Amazon EC2 API Tools. 
 - [Done] <del>Persistence of mock objects for recovering after service restarts. </del>
 - Clean up terminated mock instances after a pre-defined period (as genuine EC2 does). 
