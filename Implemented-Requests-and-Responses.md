@@ -1,6 +1,6 @@
 All the implemented interfaces are of a small essential subset of Amazon Web Services. 
 
-(We have only implemented mock EC2 web service endpoint.)
+We have only implemented mock EC2 web service endpoint with the following reqeuest/response: 
 
 <table>
 <thead>
@@ -94,4 +94,4 @@ All the implemented interfaces are of a small essential subset of Amazon Web Ser
 </tbody>
 </table>
 
--
+
