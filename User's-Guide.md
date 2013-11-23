@@ -79,14 +79,14 @@ Define the overriding property `ec2.instance.class=com.example.MyMockEc2Instance
 Now run your new web application in servlet container and, in your client code, set ec2 endpoint url to such as `http://localhost:8080/yourapp/ec2-endpoint/`. You will find your client mocking ec2 instances working for your every business!
 
 ## Client side setup
-#### For Java
+#### For Java:
 As mentioned, simply use aws-java-sdk (http://aws.amazon.com/sdkforjava/):
 ```
 AmazonEC2Client eC2Client = new AmazonEC2Client(new BasicAWSCredentials("foo", "bar"));
 eC2Client.setEndpoint("http://localhost:8000/aws-mock/ec2-endpoint/");
 // ...
 ```
-#### For Node.js, 
+#### For Node.js:
 Install node.js aws-sdk by running `npm install -g aws-sdk`;
 And further more, endpoint for mock ec2 should be running on "/" (root context) as Amazon's node.js aws-sdk doesn't support endpoint in a directory (while java version of aws-sdk does). And of course, that is because aws-sdk is designed for accessing their own endpoints on root context (https://*.amazonaws.com/) only. 
 As in the node.js examples here we use the endpoint at http://localhost:9090/ for calling interfaces on aws-mock. 
@@ -105,4 +105,4 @@ var eC2Client = new AWS.EC2({
 Note that aws-mock doesn't authenticate credentials at all.
 
 ## Example Code
-Look into the examples for using aws-mock which are written in Java and Node.js here: https://github.com/treelogic-swe/aws-mock/tree/checkpoint-for-1st-release/example
+Look into the examples for using aws-mock which are written in Java and Node.js: https://github.com/treelogic-swe/aws-mock/tree/checkpoint-for-1st-release/example
