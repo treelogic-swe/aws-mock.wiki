@@ -1,5 +1,5 @@
 ## Summary
-'aws-mock' is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. With the only a few implemented mock of ec2 interfaces along with essential data in response (so far we have only implemented mock of ec2; therefore, we only talk below about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). Typically, for testing purpose, you can run aws-mock (or its extension) as a local web service endpoint and have your application, which uses AWS-SDK points to that local endpoint, freely supervise a huge amount of mock ec2 instances. 
+'aws-mock' is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. Having done mock implementation for limited but frequently used ec2 interfaces along with essential data in response (so far we have only implemented mock of ec2; therefore, we only talk below about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). Typically, for testing purpose, you can run aws-mock (or its extension) as a local web service endpoint and have your application, which uses AWS-SDK points to that local endpoint, freely supervise a huge amount of mock ec2 instances. 
 
 ## Quick start
 ```
@@ -10,7 +10,7 @@ gradle jettyRun
 Now a local ec2 endpoint is available at `http://localhost:8000/aws-mock/ec2-endpoint/`.
 
 ## Customize configuration
-Review the default configuration file `src/main/resources/aws-mock-default.properties` and you can override the default properties by adding your own ones to a file named *`aws-mock.properties`*, which should be put into classpath. 
+Review the default configuration file `src/main/resources/aws-mock-default.properties` and you can override the default properties by adding your own properties to a file named *`aws-mock.properties`*, which should be put into classpath. 
 #### Define your own AMIs
 ```
 predefined.mock.ami.1=ami-11223344
@@ -76,7 +76,7 @@ Define the overriding property `ec2.instance.class=com.example.MyMockEc2Instance
     <url-pattern>/ec2-endpoint/*</url-pattern>
 </servlet-mapping>
 ```
-Now run your new web application in servlet container and, in your client code, set ec2 endpoint url to such as `http://localhost:8080/yourapp/ec2-endpoint/`. You will find your client mocking ec2 instances working for your every business!
+Now run your new web application in servlet container and, in your client code, set ec2 endpoint url to such as `http://localhost:8080/yourapp/ec2-endpoint/`. You will find your client working perfectly with the instances which can mock your own business!
 
 ## Client side setup
 #### For Java:
