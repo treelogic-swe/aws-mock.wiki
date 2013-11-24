@@ -1,5 +1,5 @@
-## Summay
-'aws-mock' is compliant to all AWS-SDKs provieded by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. With the only a few implemented mock of ec2 interfaces along with essential  data in reponse (so far we have only implemented mock of ec2, thus below we only talk about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). Typically, for testing purpose, you can run aws-mock (or its extension) as a local web service endpoint and have your application which uses AWS-SDK points to that local endpoint and freely hypervise huge amount of mock ec2 instances. 
+## Summary
+'aws-mock' is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. With the only a few implemented mock of ec2 interfaces along with essential data in response (so far we have only implemented mock of ec2; therefore, we only talk below about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). Typically, for testing purpose, you can run aws-mock (or its extension) as a local web service endpoint and have your application, which uses AWS-SDK points to that local endpoint, freely supervise a huge amount of mock ec2 instances. 
 
 ## Quick start
 ```
@@ -104,4 +104,4 @@ var eC2Client = new AWS.EC2({
 Note that aws-mock doesn't authenticate credentials at all.
 
 ## Example Code
-Look into the examples for using aws-mock which are written in Java and Node.js: https://github.com/treelogic-swe/aws-mock/tree/checkpoint-for-1st-release/example
+Look into the examples for using aws-mock, which are written in Java and Node.js: https://github.com/treelogic-swe/aws-mock/tree/checkpoint-for-1st-release/example
