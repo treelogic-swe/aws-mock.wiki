@@ -3,7 +3,7 @@ aws-mock is a language-agnostic Java web application that can be run in any stan
 
 It's function is to replicate AWS instances (mocks) that you can use to automatically and quickly test your instances, endpoints and interfaces.
 
-Since all Amazon's web services expose their API over http protocol, and they provide [WSDL](http://www.w3.org/TR/wsdl) for each service, aws-mock' runs separate servlets as mocks of different AWS endpoints. At the time of writing only EC2 is implemented.
+Since all of Amazon's web services expose their API over http protocol, and they provide [WSDL](http://www.w3.org/TR/wsdl) for each service, aws-mock' runs separate servlets as mocks of different AWS endpoints. At the time of writing only EC2 is implemented.
 
 Fully compliant with the official WSDL, aws-mock is compatible with AWS' official SDKs, and can be made compatible with command-line tools and other clients.
 
