@@ -1,10 +1,27 @@
 ### System Architecture
-aws-mock is a Java web application that can be run in any standard servlet container. Since all of Amazon's web services are over http protocol and they provide [WSDL](http://www.w3.org/TR/wsdl) for each service, aws-mock runs separate servlets as mock of different AWS endpoints (EC2 implemented only for now) that conform to the official WSDL. In that way aws-mock is possible to be made compatible to AWS' official SDKs, command-line tools and other clients. aws-mock is developed on top of a component called 'cxf-stub' - a Java port of request/response data structure defined in WSDL, done by "wsdl2java" tool from [Apache CXF](http://cxf.apache.org/) . The work flow of aws-mock is, for a single [Query Request](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-query-api.html) from client, the servlet parses all parameters and picks suitable route of core logic doing the mock on server, and internally organizes a response object with the class provided by 'cxf-stub' and then, produces an XML body by a [marshaller](http://docs.oracle.com/javaee/5/api/javax/xml/bind/Marshaller.html) and finally finishes the interface call by sending the XML body which can be recognized by the client. With the generic components ready (as mentioned above, 'cxf-stub', query parser, marshaller, etc), it will be easier to develop modular mocking of other Amazon services in aws-mock.
+aws-mock is a language-agnostic Java web application that can be run in any standard servlet container.
+
+It's function is to replicate AWS instances (mocks) that you can use to automatically and quickly test your instances, endpoints and interfaces.
+
+Since all Amazon's web services expose their API over http protocol, and they provide [WSDL](http://www.w3.org/TR/wsdl) for each service, aws-mock' runs separate servlets as mocks of different AWS endpoints. At the time of writing only EC2 is implemented.
+
+Fully compliant with the official WSDL, aws-mock is compatible with AWS' official SDKs, and can be made compatible with command-line tools and other clients.
+
+Aws-mock is developed on top of a component called cxf-stub - a Java port of request/response data structure defined in WSDL, done by "wsdl2java" tool from [Apache CXF](http://cxf.apache.org/).
+
+The work flow of aws-mock is as follows:
+
+For a single [Query Request](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-query-api.html) from a client, the servlet parses all parameters and picks suitable routes of core logic doing the mock on the server.
+
+It internally organizes a response object with the class provided by cxf-stub and then uses a [marshaller](http://docs.oracle.com/javaee/5/api/javax/xml/bind/Marshaller.html) to produce an XML body which the client recognizes.
+
+With aws-mock, modular mocking and automated testing are incredibly easy with the use of generic components ready for use (cxf-stub, query parser, marshaller etc).
+
 
 ### Implemented Requests and Responses (EC2)
-All the implemented interfaces are of a small essential subset of Amazon Web Services. 
+All the implemented interfaces belong to a small essential subset of Amazon Web Services.
 
-We have only implemented mock EC2 web service endpoint with the following request/response: 
+We have implemented mock EC2 web service endpoint with the following reqeuest/response:
 
 <table>
 <thead>
