@@ -65,7 +65,7 @@ Define the overriding property `ec2.instance.class=com.example.MyMockEc2Instance
     <listener-class>com.tlswe.awsmock.common.listener.AppServletContextListener</listener-class>
 </listener>
 ```
-#### Finally add the servlet for mock ec2 endpoint to your `web.xml`
+#### Finally, add the servlet for mock ec2 endpoint to your `web.xml`
 ```
 <servlet>
     <servlet-name>MockEc2EndpointServlet</servlet-name>
