@@ -104,4 +104,4 @@ var eC2Client = new AWS.EC2({
 Note that aws-mock doesn't authenticate credentials at all.
 
 ## Example Code
-Look into the examples for using aws-mock, which are written in Java and Node.js: https://github.com/treelogic-swe/aws-mock/tree/checkpoint-for-1st-release/example
+Look into the examples for using aws-mock, which are written in Java and Node.js: https://github.com/treelogic-swe/aws-mock/tree/master/example
