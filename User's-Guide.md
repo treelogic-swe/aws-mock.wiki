@@ -18,12 +18,20 @@ predefined.mock.ami.2=ami-0f0f0f0f
 ```
 Then you will later be able to run new mock instances upon those 2 AMIs.
 
-#### Define your own boot time range
+#### Define your own boot/shutdown time range
+```
+instance.min.boot.time=60000
+instance.max.boot.time=90000
+```
+That makes each mock instance's boot time randomly between 1 minute (60000 ms) and 1.5 minutes (90000 ms), which is the amount of pending time before turning into running. Mocking of the random shutdown time can be similarly assigned as `instance.min.shutdown.time` and `instance.max.shutdown.time`. 
+
+And alternatively, you could use properties `.time.seconds` instead of those `.time` ones, to use second as the time unit instead of millisecond. And in case both of those types exists in the same property file, `.time` will take precedence over `.time.seconds`. 
 ```
 instance.min.boot.time.seconds=60
 instance.max.boot.time.seconds=90
 ```
-That makes each mock instance's boot time randomly between 1 minute and 1.5 minutes (time of pending before turning to running). 
+
+Also, setting max boot/shutdown time to zero indicates that the mock ec2 instance will always boot/shutdown immediately without any random delay. 
 
 #### Enable persistence
 ```
