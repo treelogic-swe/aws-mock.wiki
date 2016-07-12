@@ -105,6 +105,61 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         </td>
     </tr>
     <tr>
+        <td>DescribeRouteTables</td>
+        <td>
+            Version
+        </td>
+        <td>
+            RequestId<br/>
+            (Per RouteTable)<br/>
+            VpcId<br/>
+            RouteTableId<br/>
+            AssociationSet
+        </td>
+    </tr>
+    <tr>
+        <td>DescribeInternetGateways</td>
+        <td>
+            Version
+        </td>
+        <td>
+            (Per InternetGateway)<br/>
+            InternetGatewayId
+        </td>
+    </tr>
+    <tr>
+        <td>DescribeSecurityGroups</td>
+        <td>
+            Version
+        </td>
+        <td>
+            RequestId<br/>
+            (Per SecurityGroup)<br/>
+            OwnerId<br/>
+            GroupName<br/>
+            GroupId<br/>
+            VpcId<br/>
+            IpPermissionSet<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;FromPort<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;ToPort<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;IpProtocol
+        </td>
+    </tr>
+    <tr>
+        <td>DescribeVpcs</td>
+        <td>
+            Version
+        </td>
+        <td>
+            RequestId<br/>
+            (Per VPC)<br/>
+            VpcId<br/>
+            VpcState<br/>
+            CidrBlock<br/>
+            IsDefault
+        </td>
+    </tr>
+    <tr>
         <td>(Unimplemented Interface)</td>
         <td></td>
         <td>
