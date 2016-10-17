@@ -64,8 +64,11 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         <td>
             InstanceId.x<br/>
             Version
+            MaxResults
+            NextToken
         </td>
         <td>
+            NextToken
             (Per Reservation)<br/>
             ReservationId<br/>
             OwnerId<br/>
