@@ -1,5 +1,7 @@
 ## Summary
-aws-mock is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. Having done mock implementation for limited but frequently used ec2 interfaces along with essential data in response (so far we have only implemented mock of ec2; therefore, we only talk below about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). Typically, for testing purpose, you can run aws-mock (or its extension) as a local web service endpoint and have your application, which uses AWS-SDK points to that local endpoint, freely supervise a huge amount of mock ec2 instances. 
+aws-mock is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it confirms to the official WSDL. Having done mock implementation for limited but frequently used ec2 interfaces along with essential data in response (so far we have only implemented mock of ec2; therefore, we only talk below about mocking of ec2), it is proven to be working with SDKs of Java (aws-java-sdk) and Node.js (aws-javascript-sdk). 
+
+Typically, for testing purposes, you can run aws-mock (or its extension) as a local web service endpoint and have your application, which uses AWS-SDK, point to that local endpoint.  In that way, your application can freely supervise a huge number of mock ec2 instances. 
 
 ## Quick start
 ```
