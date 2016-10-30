@@ -37,7 +37,7 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         </td>
         <td>
             (Per AMI)<br/>
-            ImageId
+                &nbsp;&nbsp;&nbsp;&nbsp;ImageId
         </td>
     </tr>
     <tr>
@@ -51,12 +51,12 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         </td>
         <td>
             (Per Instance)<br/>
-            InstanceId<br/>
-            ImageId<br/>
-            InstanceType<br/>
-            InstanceState<br/>
-            DnsName<br/>
-            Placement
+                &nbsp;&nbsp;&nbsp;&nbsp;InstanceId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;ImageId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;InstanceType<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;InstanceState<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;DnsName<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;Placement
         </td>
     </tr>
     <tr>
@@ -92,9 +92,9 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         <td rowspan="3">
             RequestId<br/>
             (Per InstanceStateChange)<br/>
-            InstanceId<br/>
-            PreviousState<br/>
-            CurrentState
+                &nbsp;&nbsp;&nbsp;&nbsp;InstanceId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;PreviousState<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;CurrentState
         </td>
     </tr>
     <tr>
@@ -115,9 +115,9 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         <td>
             RequestId<br/>
             (Per RouteTable)<br/>
-            VpcId<br/>
-            RouteTableId<br/>
-            AssociationSet
+                &nbsp;&nbsp;&nbsp;&nbsp;VpcId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;RouteTableId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;AssociationSet
         </td>
     </tr>
     <tr>
@@ -127,7 +127,7 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         </td>
         <td>
             (Per InternetGateway)<br/>
-            InternetGatewayId
+                &nbsp;&nbsp;&nbsp;&nbsp;InternetGatewayId
         </td>
     </tr>
     <tr>
@@ -138,14 +138,14 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         <td>
             RequestId<br/>
             (Per SecurityGroup)<br/>
-            OwnerId<br/>
-            GroupName<br/>
-            GroupId<br/>
-            VpcId<br/>
-            IpPermissionSet<br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;FromPort<br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;ToPort<br/>
-            &nbsp;&nbsp;&nbsp;&nbsp;IpProtocol
+                &nbsp;&nbsp;&nbsp;&nbsp;OwnerId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;GroupName<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;GroupId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;VpcId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;IpPermissionSet<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FromPort<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ToPort<br/>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IpProtocol
         </td>
     </tr>
     <tr>
@@ -156,10 +156,47 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
         <td>
             RequestId<br/>
             (Per VPC)<br/>
-            VpcId<br/>
-            VpcState<br/>
-            CidrBlock<br/>
-            IsDefault
+                &nbsp;&nbsp;&nbsp;&nbsp;VpcId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;VpcState<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;CidrBlock<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;IsDefault
+        </td>
+    </tr>
+    <tr>
+        <td>DescribeVolumes</td>
+        <td>
+            Version
+        </td>
+        <td>
+            RequestId<br/>
+            (Per VolumesSetItem)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;VolumeId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;VolumeType<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;Size<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;AvailabilityZone<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;Status<br/>
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+(Per attachmentSetItem)<br/>
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VolumeId<br/>
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InstanceId<br/>
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Device<br/>
+                   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status<br/>
+        </td>
+    </tr>
+    <tr>
+        <td>DescribeSubnets</td>
+        <td>
+            Version
+        </td>
+        <td>
+            RequestId<br/>
+            (Per Subnet)<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;SubnetId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;State<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;VpcId<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;AvailableIpAddressCount<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;AvailabilityZone<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;DefaultForAz<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;MapPublicIpOnLaunch
         </td>
     </tr>
     <tr>
