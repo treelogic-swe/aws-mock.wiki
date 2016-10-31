@@ -52,12 +52,12 @@ For maven developers:
 <dependency>
     <groupId>com.treelogic-swe</groupId>
     <artifactId>aws-mock</artifactId>
-    <version>1.0.2</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 For gradle developers:
 ```
-compile 'com.treelogic-swe:aws-mock:1.0.2'
+compile 'com.treelogic-swe:aws-mock:1.1.0'
 ```
 #### Create your own mock ec2 instance class
 Create a new Java class, for example, `com.example.MyMockEc2Instance`, which extends `com.tlswe.awsmock.ec2.model.AbstractMockEc2Instance`, and here you can put your own business logic implementation for instances to the following overridden events:
