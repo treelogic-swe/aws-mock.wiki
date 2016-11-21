@@ -209,3 +209,34 @@ We have implemented mock EC2 web service endpoint with the following reqeuest/re
     </tr>
 </tbody>
 </table>
+
+
+### Implemented Requests and Responses (Cloudwatch)
+All the implemented interfaces belong to a small essential subset of Amazon Web Services.
+
+We have implemented mock Cloudwatch web service endpoint with the following reqeuest/response:
+
+<table>
+<thead>
+    <th>Interface</th>
+    <th>Query Params</th>
+    <th>Data in Response</th>
+</thead>
+<tbody>
+    <tr>
+        <td>GetMetricStatistics</td>
+        <td>
+            StartTime<br/>
+            EndTime<br/>
+            NameSpace<br/>
+            Metric Name<br/>
+            Statistics (Average, Sample Count) <br/>
+            Collection Dimensions <br/>
+        </td>
+        <td>
+           Metric Name<br/> 
+           Collection datapoints.
+        </td>
+    </tr>
+</tbody>
+</table>
