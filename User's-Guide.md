@@ -1,5 +1,5 @@
 ## Summary
-`aws-mock` is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it conforms to the official WSDL. At the time of this writing, only ec2 and CloudWatch have been mocked in `aws-mock`.  Below, we provide documentation on mocking ec2.
+`aws-mock` is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it conforms to the official WSDL. At the time of this writing, only ec2 and CloudWatch have been mocked in `aws-mock`.  Below, we provide documentation on mocking ec2 (And mocking of CloudWatch would be quite similar to that - we'll mention the CloudWatch servlet too).
 
 Supporting a mock implementation for limited but frequently used ec2 interfaces along with essential response data, `aws-mock` is proven to work with Java (`aws-java-sdk`) and Node.js (`aws-javascript-sdk`). 
 
@@ -89,6 +89,23 @@ Define the overriding property `ec2.instance.class=com.example.MyMockEc2Instance
 </servlet-mapping>
 ```
 Now run your new web application in servlet container and, in your client code, set ec2 endpoint url to such as `http://localhost:8080/yourapp/ec2-endpoint/`. You will find your client working perfectly with the instances which can mock your own business!
+
+#### Similarly, if you want to mock CloudWatch, simply add the following to `web.xml`
+```
+<servlet>
+    <description></description>
+    <display-name>MockCloudWatchEndpointServlet</display-name>
+    <servlet-name>MockCloudWatchEndpointServlet</servlet-name>
+    <servlet-class>com.tlswe.awsmock.cloudwatch.servlet.MockCloudWatchEndpointServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>MockCloudWatchEndpointServlet</servlet-name>
+    <url-pattern>/cloudwatch/*</url-pattern>
+</servlet-mapping>
+```
+The CloudWatch endpoint will be running at: `http://localhost:8080/yourapp/cloudwatch/`.
+To customize the statistical data provided by CloudWatch mock, like we do to ec2 mock, please refer to the many properties in `aws-mock-default.properties` and override them if necessary.
+
 
 ## Client side setup
 #### For Java:
