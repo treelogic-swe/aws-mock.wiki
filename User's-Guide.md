@@ -1,5 +1,5 @@
 ## Summary
-`aws-mock` is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it conforms to the official WSDL. At the time of this writing, only ec2 has been mocked in `aws-mock`. Therefore, we only talk below about the mocking of ec2.
+`aws-mock` is compliant to all AWS-SDKs provided by Amazon (http://aws.amazon.com/tools/) as it conforms to the official WSDL. At the time of this writing, only ec2 and CloudWatch have been mocked in `aws-mock`.  Below, we provide documentation on mocking ec2.
 
 Supporting a mock implementation for limited but frequently used ec2 interfaces along with essential response data, `aws-mock` is proven to work with Java (`aws-java-sdk`) and Node.js (`aws-javascript-sdk`). 
 
