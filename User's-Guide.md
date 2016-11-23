@@ -93,8 +93,6 @@ Now run your new web application in servlet container and, in your client code, 
 #### Similarly, if you want to mock CloudWatch, simply add the following to `web.xml`
 ```
 <servlet>
-    <description></description>
-    <display-name>MockCloudWatchEndpointServlet</display-name>
     <servlet-name>MockCloudWatchEndpointServlet</servlet-name>
     <servlet-class>com.tlswe.awsmock.cloudwatch.servlet.MockCloudWatchEndpointServlet</servlet-class>
 </servlet>
