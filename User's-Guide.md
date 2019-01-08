@@ -9,9 +9,9 @@ Typically, for testing purposes, you can run aws-mock (or its extension) as a lo
 ```
 git clone https://github.com/treelogic-swe/aws-mock.git
 cd aws-mock
-gradle jettyRun
+make start  #or ./gradlew jettyRun
 ```
-Now a local ec2 endpoint is available at `http://localhost:8000/aws-mock/ec2-endpoint/`.
+Now a local ec2 endpoint is available at `http://localhost:8001/aws-mock/ec2-endpoint/`.
 
 ## Customize configuration
 Review the default configuration file `src/main/resources/aws-mock-default.properties` and you can override the default properties by adding your own properties to a file named *`aws-mock.properties`*, which should be put into classpath. 
@@ -110,12 +110,12 @@ To customize the statistical data provided by CloudWatch mock, like we do to ec2
 As mentioned, simply use aws-java-sdk (http://aws.amazon.com/sdkforjava/):
 ```
 AmazonEC2Client eC2Client = new AmazonEC2Client(new BasicAWSCredentials("foo", "bar"));
-eC2Client.setEndpoint("http://localhost:8000/aws-mock/ec2-endpoint/");
+eC2Client.setEndpoint("http://localhost:8001/aws-mock/ec2-endpoint/");
 // ...
 ```
 #### For Node.js:
 1. Install aws-sdk by running `npm install -g aws-sdk`.
-2. In your web server such as Nginx or Apache, add a reverse proxy route for actual backend endpoint url `http://localhost:8000/aws-mock/ec2-endpoint/` to a root directory `http://localhost:9090/`. The reason why we proxy-pass the endpoint url to "/" can be found [here](https://github.com/treelogic-swe/aws-mock/tree/master/example/nodejs#why-endpoint-on--).
+2. In your web server such as Nginx or Apache, add a reverse proxy route for actual backend endpoint url `http://localhost:8001/aws-mock/ec2-endpoint/` to a root directory `http://localhost:9090/`. The reason why we proxy-pass the endpoint url to "/" can be found [here](https://github.com/treelogic-swe/aws-mock/tree/master/example/nodejs#why-endpoint-on--).
 
 Now you can initialize your ec2 client:
 ```
